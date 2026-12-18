@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { parseAdsportProduct, parseAdsportSearch } from '../scripts/shoes/adsport.mjs'
-import { alertMessage, shoeChanges } from '../scripts/shoes/alert.mjs'
+import { alertMessage, limitMessage, offersUnderLimit, shoeChanges } from '../scripts/shoes/alert.mjs'
 import { parseCnbRate } from '../scripts/shoes/currency.mjs'
 import { parseFootshopCategory } from '../scripts/shoes/footshop.mjs'
 import { addToHistory } from '../scripts/shoes/history.mjs'
@@ -132,4 +132,26 @@ test('history keeps the lowest available price of each day', () => {
   assert.equal(history.length, 1)
   history = addToHistory(history, [offer('footshop', 'supplier', 2500)], '2026-12-19')
   assert.deepEqual(history.at(-1), { date: '2026-12-19', price: 2500, store: 'footshop' })
+})
+
+test('a shoe under the price limit is announced once, when it first gets there', () => {
+  const before = data([offer('footshop', 'in_stock', 2099), offer('nike', 'sold_out', 1900)])
+  const after = data([
+    offer('footshop', 'in_stock', 1999),
+    offer('nike', 'in_stock', 79.99, { currency: 'EUR', priceCzk: 1960 }),
+  ])
+  const found = offersUnderLimit(before, after, 2000)
+  assert.deepEqual(found.map(({ offer: item }) => item.store), ['nike', 'footshop'])
+  const message = limitMessage(found, after, 2000)
+  assert.equal(message.subject.replace(/\s/g, ' '), "Boty pod 2 000 Kč: Nike Air Force 1 '07 za 1 960 Kč a 1 další")
+  assert.match(message.body, /1\s960 Kč \(79,99 €\) · Nike\.com/)
+
+  // Still under the limit on the next run: no new message.
+  assert.deepEqual(offersUnderLimit(after, after, 2000), [])
+  // Exactly the limit is not under it, and neither is a size that cannot be bought or a stale offer.
+  assert.deepEqual(offersUnderLimit(null, data([
+    offer('footshop', 'in_stock', 2000),
+    offer('nike', 'sold_out', 1500),
+    offer('adsport', 'in_stock', 1500, { stale: true }),
+  ]), 2000), [])
 })

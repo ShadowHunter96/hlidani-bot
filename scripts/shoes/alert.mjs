@@ -28,6 +28,40 @@ export function shoeChanges(before, after) {
   return changes
 }
 
+const underLimit = (offer, limit) => isAvailable(offer) && !offer.stale && offer.priceCzk != null && offer.priceCzk < limit
+
+/**
+ * Offers that can be bought in the size for less than `limit` crowns and could not be before
+ * (sold out, dearer, or not offered). Each offer is announced once, until it goes over the limit again.
+ */
+export function offersUnderLimit(before, after, limit) {
+  const found = []
+  for (const shoe of after.shoes ?? []) {
+    const old = before?.shoes?.find((item) => item.id === shoe.id)
+    for (const offer of shoe.offers) {
+      if (!underLimit(offer, limit)) continue
+      const previous = old?.offers.find((item) => item.store === offer.store)
+      if (!(previous && isAvailable(previous) && previous.priceCzk != null && previous.priceCzk < limit)) found.push({ shoe, offer })
+    }
+  }
+  return found.sort((a, b) => a.offer.priceCzk - b.offer.priceCzk)
+}
+
+export function limitMessage(found, data, limit) {
+  const storeName = (id) => data.stores?.find((store) => store.id === id)?.name ?? id
+  const lines = found.map(({ shoe, offer }) => {
+    const original = offer.currency === 'CZK' ? '' : ` (${money(offer.price, offer.currency)})`
+    return `- ${shoe.name} (${shoe.detail}), velikost ${offer.size}: ${money(offer.priceCzk, 'CZK')}${original} · ${storeName(offer.store)}\n  ${offer.url}`
+  })
+  const cheapest = found[0]
+  return {
+    subject: `Boty pod ${money(limit, 'CZK')}: ${cheapest.shoe.name} za ${money(cheapest.offer.priceCzk, 'CZK')}${found.length > 1 ? ` a ${found.length - 1} další` : ''}`,
+    body: `Hlídané boty jdou ve velikosti 43 koupit levněji než za ${money(limit, 'CZK')}:\n\n${lines.join('\n')}\n\n`
+      + 'Sklad se může během dne vyprodat, rozhoduje stav v obchodě.\n'
+      + `Přehled všech bot: ${SITE_URL}\n`,
+  }
+}
+
 const money = (value, currency) => currency === 'CZK'
   ? `${Math.round(value).toLocaleString('cs-CZ')} Kč`
   : `${value.toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency === 'EUR' ? '€' : currency}`

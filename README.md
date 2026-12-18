@@ -11,6 +11,8 @@ Které boty a velikosti se hlídají, určuje [`config.mjs`](./scripts/shoes/con
 
 Workflow boty kontroluje dvakrát denně, ráno a večer (cron `30 6` a `30 18` UTC), a při ručním spuštění. Obchod, který se nepodaří načíst, si ponechá poslední uložené nabídky (na webu jsou označené) a běh skončí chybou. Do `shoes.json` se ukládá i nejnižší dostupná cena každého dne.
 
+**Boty pod 2 000 Kč:** když jde některá bota ve velikosti koupit levněji než za 2 000 Kč (cena přepočtená na koruny) a při minulé kontrole nešla, založí se zvláštní issue s předmětem „Boty pod 2 000 Kč: …“, takže přijde samostatný e-mail. Každá nabídka se ohlásí jednou, znovu až po návratu nad limit. Limit je `PRICE_LIMIT_CZK` v [`config.mjs`](./scripts/shoes/config.mjs).
+
 **Upozornění:** [`shoe-alert.mjs`](./scripts/shoe-alert.mjs) porovná nové `shoes.json` s předchozím a když se velikost někde objeví skladem nebo zlevní (v měně obchodu, aby se za slevu nepovažoval pohyb kurzu), založí issue přiřazené vlastníkovi repozitáře, stejně jako u letenek.
 
 V patičce jsou odkazy na další stránky ([Eurojackpot přehled](https://shadowhunter96.github.io/eurojackpot-prehled/), slevy v supermarketech, letenky z Prahy), které žijí v repozitáři `eurojackpot-prehled`, a banner restaurace [Hua Long Zhai](https://hualongzhai.cz/).

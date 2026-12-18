@@ -43,7 +43,7 @@ jobs:
       # Announces shoes that became available in the size or cheaper since the previous run.
       - name: Změny u bot
         id: shoe-alert
-        run: node scripts/shoe-alert.mjs "$RUNNER_TEMP/shoes-before.json" public/data/shoes.json "$RUNNER_TEMP/shoe-alert.txt"
+        run: node scripts/shoe-alert.mjs "$RUNNER_TEMP/shoes-before.json" public/data/shoes.json "$RUNNER_TEMP/shoe-alert.txt" "$RUNNER_TEMP/shoe-limit.txt"
       # An issue assigned to the repository owner makes GitHub send a notification e-mail.
       - name: Upozornění na boty
         if: steps.shoe-alert.outputs.count > 0
@@ -53,6 +53,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TITLE: ${{ steps.shoe-alert.outputs.subject }}
         run: gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/shoe-alert.txt" --assignee "${{ github.repository_owner }}"
+      # Its own issue, so that a shoe under the price limit stands out in the e-mail inbox.
+      - name: Upozornění na boty pod 2 000 Kč
+        if: steps.shoe-alert.outputs.limit_count > 0
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.shoe-alert.outputs.limit_subject }}
+        run: gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/shoe-limit.txt" --assignee "${{ github.repository_owner }}"
       - id: commit
         run: |
           git add public/data

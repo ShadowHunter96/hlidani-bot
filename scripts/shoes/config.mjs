@@ -4,6 +4,9 @@
 // sizes: labels of the size in the stores; adidas sells EU 43 as "43 1/3".
 // footshop: Footshop category pages (paths after /cs/) that list the colourway.
 // aboutyou: About You has no search address, so the shoe's page or the brand's sneakers.
+// A separate e-mail (GitHub issue) comes when a shoe can be bought in the size below this price.
+export const PRICE_LIMIT_CZK = 2000
+
 export const SHOES = [
   {
     id: 'adidas-superstar',
