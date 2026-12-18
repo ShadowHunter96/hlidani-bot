@@ -1,0 +1,129 @@
+/* Colours come from the surrounding footer, so the links fit both the light and the dark pages. */
+.site-nav {
+  width: 100%;
+  padding: 18px 0;
+}
+
+.site-nav-label {
+  display: block;
+  margin-bottom: 10px;
+  opacity: 0.75;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.site-nav ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav-link {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  color: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.site-nav-link strong {
+  font-size: 14px;
+}
+
+.site-nav-link > span {
+  opacity: 0.8;
+}
+
+a.site-nav-link:hover {
+  border-color: color-mix(in srgb, currentColor 55%, transparent);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+a.site-nav-link:focus-visible {
+  outline: 3px solid color-mix(in srgb, currentColor 45%, transparent);
+  outline-offset: 2px;
+}
+
+.site-nav-link.is-current {
+  border-style: dashed;
+  opacity: 0.7;
+}
+
+/* Restaurant banner, the same look as on the salary calculator. */
+.promo {
+  position: relative;
+  display: block;
+  margin: 8px 0 18px;
+  padding: 20px 22px;
+  overflow: hidden;
+  color: #fff7ed;
+  background: linear-gradient(160deg, #7f1d1d, #b91c1c 60%, #d97706);
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgb(127 29 29 / 25%);
+  text-decoration: none;
+}
+
+.promo:hover {
+  filter: brightness(1.06);
+}
+
+.promo:focus-visible {
+  outline: 3px solid #fef3c7;
+  outline-offset: 2px;
+}
+
+.promo-ad {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  opacity: 0.7;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.promo-logo {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 10px;
+  place-items: center;
+  background: rgb(255 255 255 / 15%);
+  border-radius: 50%;
+  font-size: 30px;
+}
+
+.promo b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.promo-text {
+  display: block;
+  margin: 6px 0 14px;
+  opacity: 0.92;
+  font-size: 14px;
+}
+
+.promo-cta {
+  display: inline-block;
+  padding: 8px 16px;
+  color: #7f1d1d;
+  background: #fef3c7;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}

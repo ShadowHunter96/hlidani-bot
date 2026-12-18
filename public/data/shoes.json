@@ -1,0 +1,249 @@
+{
+  "generatedAt": "2026-12-18T13:34:40.630Z",
+  "eurRate": 24.5,
+  "stores": [
+    {
+      "id": "nike",
+      "name": "Nike.com",
+      "ok": true,
+      "fetchedAt": "2026-12-18T13:34:40.630Z"
+    },
+    {
+      "id": "footshop",
+      "name": "Footshop",
+      "ok": true,
+      "fetchedAt": "2026-12-18T13:34:40.630Z"
+    },
+    {
+      "id": "adsport",
+      "name": "AD Sport",
+      "ok": true,
+      "fetchedAt": "2026-12-18T13:34:40.630Z"
+    }
+  ],
+  "manualStores": [
+    {
+      "id": "adidas",
+      "name": "adidas.cz"
+    },
+    {
+      "id": "zalando",
+      "name": "Zalando"
+    },
+    {
+      "id": "aboutyou",
+      "name": "About You"
+    }
+  ],
+  "shoes": [
+    {
+      "id": "adidas-superstar",
+      "name": "adidas Superstar",
+      "detail": "pánské, bílé s černými pruhy",
+      "codes": [
+        "IH8659",
+        "JI0124",
+        "EG4958"
+      ],
+      "sizes": [
+        "43",
+        "43 1/3"
+      ],
+      "offers": [
+        {
+          "store": "footshop",
+          "code": "IH8659",
+          "name": "adidas Superstar II Ftw White/ Core Black/ Ftw White",
+          "url": "https://www.footshop.cz/cs/panske-tenisky-a-boty/379846-adidas-superstar-ii-ftw-white-core-black-ftw-white.html?size=30",
+          "price": 2899,
+          "regularPrice": null,
+          "currency": "CZK",
+          "size": "43 1/3",
+          "availability": "in_stock",
+          "priceCzk": 2899,
+          "regularPriceCzk": null,
+          "checkedAt": "2026-12-18T13:34:40.630Z"
+        }
+      ],
+      "manual": [
+        {
+          "store": "adidas",
+          "name": "adidas.cz",
+          "url": "https://www.adidas.cz/search?q=IH8659"
+        },
+        {
+          "store": "zalando",
+          "name": "Zalando",
+          "url": "https://www.zalando.cz/katalog/?q=IH8659"
+        },
+        {
+          "store": "aboutyou",
+          "name": "About You",
+          "url": "https://www.aboutyou.cz/c/muzi/boty/tenisky-20215?brand=adidas-originals-290"
+        },
+        {
+          "store": "adsport",
+          "name": "AD Sport",
+          "url": "https://www.adsport.cz/vyhledat/?kw=IH8659"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "price": 2899,
+          "store": "footshop"
+        }
+      ]
+    },
+    {
+      "id": "nike-air-max-90-leather",
+      "name": "Nike Air Max 90 Leather",
+      "detail": "pánské, černé",
+      "codes": [
+        "CZ5594-001"
+      ],
+      "sizes": [
+        "43"
+      ],
+      "offers": [
+        {
+          "store": "nike",
+          "code": "CZ5594-001",
+          "name": "Pánské boty Air Max 90 LTR",
+          "url": "https://www.nike.com/cz/t/panske-boty-air-max-90-ltr-FuZOxJMW/CZ5594-001",
+          "price": 149.99,
+          "regularPrice": 149.99,
+          "currency": "EUR",
+          "size": "43",
+          "availability": "in_stock",
+          "priceCzk": 3675,
+          "regularPriceCzk": 3675,
+          "checkedAt": "2026-12-18T13:34:40.630Z"
+        },
+        {
+          "store": "footshop",
+          "code": "CZ5594-001",
+          "name": "Nike Air Max 90 Leather black / black",
+          "url": "https://www.footshop.cz/cs/panske-tenisky-a-boty/61003-nike-air-max-90-leather-black-black.html",
+          "price": 3599,
+          "regularPrice": 3999,
+          "currency": "CZK",
+          "size": null,
+          "availability": "sold_out",
+          "priceCzk": 3599,
+          "regularPriceCzk": 3999,
+          "checkedAt": "2026-12-18T13:34:40.630Z"
+        }
+      ],
+      "manual": [
+        {
+          "store": "adidas",
+          "name": "adidas.cz",
+          "url": "https://www.adidas.cz/search?q=CZ5594-001"
+        },
+        {
+          "store": "zalando",
+          "name": "Zalando",
+          "url": "https://www.zalando.cz/katalog/?q=CZ5594-001"
+        },
+        {
+          "store": "aboutyou",
+          "name": "About You",
+          "url": "https://www.aboutyou.cz/c/muzi/boty/tenisky-20215?brand=nike-sportswear-53709"
+        },
+        {
+          "store": "adsport",
+          "name": "AD Sport",
+          "url": "https://www.adsport.cz/vyhledat/?kw=CZ5594-001"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "price": 3675,
+          "store": "nike"
+        }
+      ]
+    },
+    {
+      "id": "nike-air-force-1-black",
+      "name": "Nike Air Force 1 '07",
+      "detail": "pánské, celočerné",
+      "codes": [
+        "CW2288-001"
+      ],
+      "sizes": [
+        "43"
+      ],
+      "offers": [
+        {
+          "store": "nike",
+          "code": "CW2288-001",
+          "name": "Pánské boty Nike Air Force 1 '07",
+          "url": "https://www.nike.com/cz/t/panske-boty-nike-air-force-1-07-n8juM1H2/CW2288-001",
+          "price": 119.99,
+          "regularPrice": 119.99,
+          "currency": "EUR",
+          "size": "43",
+          "availability": "in_stock",
+          "priceCzk": 2940,
+          "regularPriceCzk": 2940,
+          "checkedAt": "2026-12-18T13:34:40.630Z"
+        },
+        {
+          "store": "footshop",
+          "code": "CW2288-001",
+          "name": "Nike Air Force 1 '07 Black/ Black",
+          "url": "https://www.footshop.cz/cs/panske-tenisky-a-boty/98497-nike-air-force-1-07-black-black.html?size=30",
+          "price": 2699,
+          "regularPrice": 2999,
+          "currency": "CZK",
+          "size": "43",
+          "availability": "in_stock",
+          "priceCzk": 2699,
+          "regularPriceCzk": 2999,
+          "checkedAt": "2026-12-18T13:34:40.630Z"
+        },
+        {
+          "store": "adsport",
+          "code": "CW2288-001",
+          "name": "Pánské tenisky Nike AIR FORCE 1 '07 LE černé",
+          "url": "https://www.adsport.cz/panske-tenisky-nike-air-force-1-07-le-cw2288-001/",
+          "price": 2699,
+          "regularPrice": null,
+          "currency": "CZK",
+          "size": "43",
+          "availability": "in_stock",
+          "delivery": "skladem",
+          "priceCzk": 2699,
+          "regularPriceCzk": null,
+          "checkedAt": "2026-12-18T13:34:40.630Z"
+        }
+      ],
+      "manual": [
+        {
+          "store": "adidas",
+          "name": "adidas.cz",
+          "url": "https://www.adidas.cz/search?q=CW2288-001"
+        },
+        {
+          "store": "zalando",
+          "name": "Zalando",
+          "url": "https://www.zalando.cz/katalog/?q=CW2288-001"
+        },
+        {
+          "store": "aboutyou",
+          "name": "About You",
+          "url": "https://www.aboutyou.cz/p/nike-sportswear/tenisky-air-force-1-07-28614160"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "price": 2699,
+          "store": "footshop"
+        }
+      ]
+    }
+  ]
+}

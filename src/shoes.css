@@ -1,0 +1,215 @@
+/* The shoes page reuses the layout and colours of the deals page (deals.css) with a dark hero. */
+.shoes-shell .deals-hero {
+  background:
+    radial-gradient(circle at 86% 14%, rgb(243 187 80 / 20%), transparent 34%),
+    linear-gradient(135deg, #1b1b1f 0%, #3a3a44 100%);
+}
+
+.shoes-shell .deals-hero-text,
+.shoes-shell .deals-highlight-unit {
+  color: #d6d6de;
+}
+
+.shoes-shell .deals-highlight-title {
+  color: #bdbdc8;
+}
+
+.shoes-brand-mark {
+  background: #2b2b33;
+}
+
+.shoes-shell .deals-store-toggle {
+  cursor: default;
+}
+
+.shoe-list {
+  display: grid;
+  gap: 18px;
+}
+
+.shoe-card {
+  padding: 20px;
+  background: var(--deals-paper);
+  border: 1px solid var(--deals-line);
+  border-radius: 16px;
+  box-shadow: var(--deals-shadow);
+  scroll-margin-top: 16px;
+}
+
+.shoe-card.is-available {
+  border-color: var(--deals-accent);
+}
+
+.shoe-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 14px;
+}
+
+.shoe-card h2 {
+  margin: 0;
+  color: var(--deals-ink);
+  font-family: var(--sans-heading);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.shoe-card-head p {
+  margin: 4px 0 0;
+  color: var(--deals-muted);
+  font-size: 14px;
+}
+
+.shoe-verdict {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  text-align: right;
+}
+
+.shoe-verdict strong {
+  font-family: var(--sans-heading);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.shoe-verdict.is-yes {
+  color: var(--deals-loyalty-ink);
+  background: var(--deals-loyalty);
+}
+
+.shoe-verdict.is-no {
+  color: var(--deals-alert-ink);
+  background: var(--deals-alert);
+}
+
+.shoe-offers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--deals-line-soft);
+  border-radius: 12px;
+}
+
+.shoe-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--deals-line-soft);
+}
+
+.shoe-offer:last-child {
+  border-bottom: 0;
+}
+
+.shoe-offer.is-best {
+  background: var(--deals-best-from);
+}
+
+.shoe-offer.is-out {
+  opacity: 0.62;
+}
+
+.shoe-offer-store {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.shoe-offer-store strong {
+  color: var(--deals-ink);
+}
+
+.shoe-stock {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.shoe-stock-in_stock,
+.shoe-stock-last {
+  color: var(--deals-accent);
+}
+
+.shoe-stock-supplier {
+  color: var(--deals-warning-ink);
+}
+
+.shoe-stock-sold_out,
+.shoe-stock-missing {
+  color: var(--deals-muted);
+}
+
+.shoe-stale {
+  color: var(--deals-warning-ink);
+  font-size: 12px;
+}
+
+.shoe-offer-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: var(--deals-muted);
+  font-size: 12px;
+}
+
+.shoe-offer-price strong {
+  color: var(--deals-ink);
+  font-family: var(--sans-heading);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.shoe-was {
+  color: var(--deals-sale-ink);
+  font-weight: 700;
+}
+
+.shoe-was s {
+  color: var(--deals-faint);
+  font-weight: 400;
+}
+
+.shoe-history {
+  margin: 12px 0 0;
+  color: var(--deals-ink-soft);
+  font-size: 13px;
+}
+
+.shoe-manual {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 12px;
+  color: var(--deals-muted);
+  font-size: 13px;
+}
+
+.shoe-manual a {
+  color: var(--deals-ink-soft);
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .shoe-offer {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .shoe-offer .deal-link {
+    grid-column: 1 / -1;
+  }
+
+  .shoe-verdict {
+    align-items: flex-start;
+    text-align: left;
+  }
+}

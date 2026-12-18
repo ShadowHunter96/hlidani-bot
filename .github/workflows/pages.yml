@@ -1,0 +1,112 @@
+name: Web
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Boty se kontrolují dvakrát denně, ráno a večer (7:30 a 19:30 v zimě, o hodinu později v létě).
+    - cron: '30 6 * * *'
+    - cron: '30 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    name: Zkontrolovat boty
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      shoes: ${{ steps.shoes.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Boty ve velikosti 43
+        id: shoes
+        # A store that cannot be read keeps its last offers and must not block the rest.
+        continue-on-error: true
+        run: |
+          cp public/data/shoes.json "$RUNNER_TEMP/shoes-before.json"
+          node scripts/update-shoes.mjs
+      # Announces shoes that became available in the size or cheaper since the previous run.
+      - name: Změny u bot
+        id: shoe-alert
+        run: node scripts/shoe-alert.mjs "$RUNNER_TEMP/shoes-before.json" public/data/shoes.json "$RUNNER_TEMP/shoe-alert.txt"
+      # An issue assigned to the repository owner makes GitHub send a notification e-mail.
+      - name: Upozornění na boty
+        if: steps.shoe-alert.outputs.count > 0
+        # A failed notification must not stop saving and publishing the data.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.shoe-alert.outputs.subject }}
+        run: gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/shoe-alert.txt" --assignee "${{ github.repository_owner }}"
+      - id: commit
+        run: |
+          git add public/data
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Aktualizace bot"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  shoes-status:
+    name: Kontrola načtení obchodů
+    needs: update-data
+    if: needs.update-data.outputs.shoes == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      # Fails the run so that GitHub sends a notification; the web is still published.
+      - run: |
+          echo "::error::Některý obchod se nepodařilo načíst. Podrobnosti jsou v kroku 'Boty ve velikosti 43'."
+          exit 1
+
+  deploy:
+    name: Sestavit a zveřejnit web
+    needs: update-data
+    # Pushes made by the job above do not trigger a new run, so the fresh data is published here.
+    if: >-
+      ${{ !cancelled() && (
+        needs.update-data.result == 'skipped' ||
+        (needs.update-data.result == 'success' &&
+          (needs.update-data.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'))
+      ) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v5
