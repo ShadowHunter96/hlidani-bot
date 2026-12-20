@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-20T12:42:47.500Z",
+  "generatedAt": "2026-12-20T21:52:22.928Z",
   "eurRate": 24.5,
   "stores": [
     {
       "id": "nike",
       "name": "Nike.com",
       "ok": true,
-      "fetchedAt": "2026-12-20T12:42:47.500Z"
+      "fetchedAt": "2026-12-20T21:52:22.928Z"
     },
     {
       "id": "footshop",
       "name": "Footshop",
       "ok": true,
-      "fetchedAt": "2026-12-20T12:42:47.500Z"
+      "fetchedAt": "2026-12-20T21:52:22.928Z"
     },
     {
       "id": "adsport",
       "name": "AD Sport",
       "ok": true,
-      "fetchedAt": "2026-12-20T12:42:47.500Z"
+      "fetchedAt": "2026-12-20T21:52:22.928Z"
     }
   ],
   "manualStores": [
@@ -62,7 +62,7 @@
           "availability": "in_stock",
           "priceCzk": 2899,
           "regularPriceCzk": null,
-          "checkedAt": "2026-12-20T12:42:47.500Z"
+          "checkedAt": "2026-12-20T21:52:22.928Z"
         }
       ],
       "manual": [
@@ -128,7 +128,7 @@
           "availability": "in_stock",
           "priceCzk": 3675,
           "regularPriceCzk": 3675,
-          "checkedAt": "2026-12-20T12:42:47.500Z"
+          "checkedAt": "2026-12-20T21:52:22.928Z"
         },
         {
           "store": "footshop",
@@ -142,7 +142,7 @@
           "availability": "sold_out",
           "priceCzk": 3599,
           "regularPriceCzk": 3999,
-          "checkedAt": "2026-12-20T12:42:47.500Z"
+          "checkedAt": "2026-12-20T21:52:22.928Z"
         }
       ],
       "manual": [
@@ -208,7 +208,7 @@
           "availability": "in_stock",
           "priceCzk": 2940,
           "regularPriceCzk": 2940,
-          "checkedAt": "2026-12-20T12:42:47.500Z"
+          "checkedAt": "2026-12-20T21:52:22.928Z"
         },
         {
           "store": "footshop",
@@ -222,7 +222,7 @@
           "availability": "in_stock",
           "priceCzk": 2699,
           "regularPriceCzk": 2999,
-          "checkedAt": "2026-12-20T12:42:47.500Z"
+          "checkedAt": "2026-12-20T21:52:22.928Z"
         },
         {
           "store": "adsport",
@@ -237,7 +237,7 @@
           "delivery": "skladem",
           "priceCzk": 2699,
           "regularPriceCzk": null,
-          "checkedAt": "2026-12-20T12:42:47.500Z"
+          "checkedAt": "2026-12-20T21:52:22.928Z"
         }
       ],
       "manual": [
