@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-20T21:52:22.928Z",
-  "eurRate": 24.5,
+  "generatedAt": "2026-12-21T15:54:08.083Z",
+  "eurRate": 24.49,
   "stores": [
     {
       "id": "nike",
       "name": "Nike.com",
       "ok": true,
-      "fetchedAt": "2026-12-20T21:52:22.928Z"
+      "fetchedAt": "2026-12-21T15:54:08.083Z"
     },
     {
       "id": "footshop",
       "name": "Footshop",
       "ok": true,
-      "fetchedAt": "2026-12-20T21:52:22.928Z"
+      "fetchedAt": "2026-12-21T15:54:08.083Z"
     },
     {
       "id": "adsport",
       "name": "AD Sport",
       "ok": true,
-      "fetchedAt": "2026-12-20T21:52:22.928Z"
+      "fetchedAt": "2026-12-21T15:54:08.083Z"
     }
   ],
   "manualStores": [
@@ -62,7 +62,7 @@
           "availability": "in_stock",
           "priceCzk": 2899,
           "regularPriceCzk": null,
-          "checkedAt": "2026-12-20T21:52:22.928Z"
+          "checkedAt": "2026-12-21T15:54:08.083Z"
         }
       ],
       "manual": [
@@ -102,6 +102,11 @@
           "date": "2026-12-20",
           "price": 2899,
           "store": "footshop"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 2899,
+          "store": "footshop"
         }
       ]
     },
@@ -126,9 +131,9 @@
           "currency": "EUR",
           "size": "43",
           "availability": "in_stock",
-          "priceCzk": 3675,
-          "regularPriceCzk": 3675,
-          "checkedAt": "2026-12-20T21:52:22.928Z"
+          "priceCzk": 3673,
+          "regularPriceCzk": 3673,
+          "checkedAt": "2026-12-21T15:54:08.083Z"
         },
         {
           "store": "footshop",
@@ -142,7 +147,7 @@
           "availability": "sold_out",
           "priceCzk": 3599,
           "regularPriceCzk": 3999,
-          "checkedAt": "2026-12-20T21:52:22.928Z"
+          "checkedAt": "2026-12-21T15:54:08.083Z"
         }
       ],
       "manual": [
@@ -182,6 +187,11 @@
           "date": "2026-12-20",
           "price": 3675,
           "store": "nike"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 3673,
+          "store": "nike"
         }
       ]
     },
@@ -206,9 +216,9 @@
           "currency": "EUR",
           "size": "43",
           "availability": "in_stock",
-          "priceCzk": 2940,
-          "regularPriceCzk": 2940,
-          "checkedAt": "2026-12-20T21:52:22.928Z"
+          "priceCzk": 2939,
+          "regularPriceCzk": 2939,
+          "checkedAt": "2026-12-21T15:54:08.083Z"
         },
         {
           "store": "footshop",
@@ -222,22 +232,22 @@
           "availability": "in_stock",
           "priceCzk": 2699,
           "regularPriceCzk": 2999,
-          "checkedAt": "2026-12-20T21:52:22.928Z"
+          "checkedAt": "2026-12-21T15:54:08.083Z"
         },
         {
           "store": "adsport",
           "code": "CW2288-001",
           "name": "Pánské tenisky Nike AIR FORCE 1 '07 LE černé",
           "url": "https://www.adsport.cz/panske-tenisky-nike-air-force-1-07-le-cw2288-001/",
-          "price": 2699,
+          "price": 2799,
           "regularPrice": null,
           "currency": "CZK",
           "size": "43",
           "availability": "in_stock",
           "delivery": "skladem",
-          "priceCzk": 2699,
+          "priceCzk": 2799,
           "regularPriceCzk": null,
-          "checkedAt": "2026-12-20T21:52:22.928Z"
+          "checkedAt": "2026-12-21T15:54:08.083Z"
         }
       ],
       "manual": [
@@ -270,6 +280,11 @@
         },
         {
           "date": "2026-12-20",
+          "price": 2699,
+          "store": "footshop"
+        },
+        {
+          "date": "2026-12-21",
           "price": 2699,
           "store": "footshop"
         }
